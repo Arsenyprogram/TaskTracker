@@ -2,6 +2,7 @@ package ru.abramov.TackTracker.controllers;
 
 import jakarta.validation.Valid;
 import org.modelmapper.ModelMapper;
+import org.springframework.http.converter.json.GsonBuilderUtils;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Controller;
@@ -13,6 +14,7 @@ import ru.abramov.TackTracker.entity.Person;
 import ru.abramov.TackTracker.entity.Task;
 import ru.abramov.TackTracker.services.PersonService;
 import ru.abramov.TackTracker.services.TaskService;
+
 
 @Controller
 @RequestMapping("/home")
@@ -79,8 +81,10 @@ public class TaskController {
         Task task = taskService.getTaskById(id);
         TaskDto taskDto = modelMapper.map(task, TaskDto.class);
         model.addAttribute("taskDto", taskDto);
+        System.out.println("Hello");
         return "task/editTask";
     }
+
 
 
 

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<html lang="ru">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -8,39 +8,46 @@
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
   <style>
     :root {
-      --primary-color: #6c5ce7;
-      --secondary-color: #a29bfe;
-      --accent-color: #fd79a8;
-      --light-color: #f8f9fa;
-      --dark-color: #343a40;
-      --status-new: #0984e3;
-      --status-inprogress: #fdcb6e;
-      --status-done: #00b894;
-      --priority-low: #74b9ff;
-      --priority-normal: #55efc4;
-      --priority-high: #fab1a0;
-      --priority-critical: #e17055;
+      --primary-color: #00bf59;
+      --secondary-color: #775aff;
+      --accent-color: #ff662c;
+      --light-bg: #141414;
+      --card-bg: #1e1e1e;
+      --text-primary: #e7e6e6;
+      --text-secondary: #b0b0b0;
+      --border-color: #454545;
+      --status-new: #2cb9ff;
+      --status-inprogress: #ff662c;
+      --status-done: #00bf59;
+      --priority-low: #2cb9ff;
+      --priority-normal: #775aff;
+      --priority-high: #ff662c;
+      --priority-critical: #e74c3c;
     }
 
     body {
-      background-color: var(--light-color);
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: var(--light-bg);
+      color: var(--text-primary);
+      font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
       padding: 2rem;
+      min-height: 100vh;
     }
 
     .header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 2.5rem;
+      margin-bottom: 3rem;
+      padding: 0 1rem;
     }
 
     .title {
-      color: var(--dark-color);
+      color: var(--text-primary);
       font-weight: 700;
+      font-size: 2.5rem;
       position: relative;
-      padding-left: 1.5rem;
-      font-size: 2rem;
+      padding-left: 2rem;
+      margin: 0;
     }
 
     .title::before {
@@ -50,68 +57,112 @@
       top: 50%;
       transform: translateY(-50%);
       height: 80%;
-      width: 5px;
+      width: 6px;
       background: var(--primary-color);
-      border-radius: 5px;
+      border-radius: 8px;
     }
 
-    .btn-add {
+    .btn-primary {
       background-color: var(--primary-color);
       color: white;
       border: none;
-      padding: 0.6rem 1.5rem;
-      border-radius: 50px;
+      padding: 0.8rem 2rem;
+      border-radius: 12px;
       font-weight: 600;
       transition: all 0.3s ease;
       display: flex;
       align-items: center;
-      gap: 0.5rem;
+      gap: 0.8rem;
+      font-size: 1rem;
     }
 
-    .btn-add:hover {
-      background-color: #5649d2;
+    .btn-primary:hover {
+      background-color: #00a34c;
       transform: translateY(-2px);
-      box-shadow: 0 5px 15px rgba(108, 92, 231, 0.3);
+      box-shadow: 0 8px 25px rgba(0, 191, 89, 0.3);
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--text-primary);
+      border: 2px solid var(--border-color);
+      padding: 0.8rem 2rem;
+      border-radius: 12px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--primary-color);
+      color: var(--primary-color);
+      transform: translateY(-2px);
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
     }
 
     .empty-state {
       text-align: center;
-      padding: 4rem 2rem;
-      background: white;
-      border-radius: 15px;
-      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+      padding: 5rem 2rem;
+      background: var(--card-bg);
+      border-radius: 20px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+      border: 1px solid var(--border-color);
     }
 
     .empty-icon {
-      font-size: 4rem;
-      color: var(--secondary-color);
-      margin-bottom: 1.5rem;
+      font-size: 5rem;
+      color: var(--primary-color);
+      margin-bottom: 2rem;
+      opacity: 0.8;
     }
 
     .empty-text {
-      color: #6c757d;
-      font-size: 1.1rem;
-      margin-bottom: 1.5rem;
+      color: var(--text-secondary);
+      font-size: 1.2rem;
+      margin-bottom: 2rem;
+      line-height: 1.6;
     }
 
     .task-list {
       list-style: none;
       padding: 0;
       display: grid;
-      gap: 1rem;
+      gap: 1.2rem;
     }
 
     .task-item {
-      background: white;
-      padding: 1.5rem 2rem;
-      border-radius: 15px;
-      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
-      transition: all 0.3s ease;
+      background: var(--card-bg);
+      padding: 2rem;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+      border: 1px solid var(--border-color);
+      transition: all 0.4s ease;
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: space-between;
       opacity: 0;
-      transform: translateY(20px);
+      transform: translateY(30px);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .task-item::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      height: 100%;
+      width: 4px;
+      background: var(--primary-color);
+      opacity: 0;
+      transition: opacity 0.3s ease;
     }
 
     .task-item.visible {
@@ -120,64 +171,70 @@
     }
 
     .task-item:hover {
-      box-shadow: 0 12px 25px rgba(0, 0, 0, 0.12);
-      transform: translateY(-3px);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+      transform: translateY(-5px);
+      border-color: #555;
+    }
+
+    .task-item:hover::before {
+      opacity: 1;
     }
 
     .task-content {
       display: flex;
       align-items: flex-start;
-      gap: 1rem;
+      gap: 1.5rem;
       flex: 1;
-      flex-wrap: wrap;
     }
 
     .task-checkbox {
-      width: 22px;
-      height: 22px;
+      width: 24px;
+      height: 24px;
       accent-color: var(--primary-color);
       cursor: pointer;
-      margin-top: 6px;
+      margin-top: 4px;
       flex-shrink: 0;
     }
 
     .task-details {
       display: flex;
       flex-direction: column;
-      gap: 0.3rem;
+      gap: 0.8rem;
       flex-grow: 1;
-      min-width: 200px;
     }
 
     .task-title {
       font-weight: 700;
-      font-size: 1.2rem;
-      color: var(--dark-color);
+      font-size: 1.3rem;
+      color: var(--text-primary);
       margin: 0;
+      line-height: 1.4;
     }
 
     .task-description {
-      font-size: 0.95rem;
-      color: #6c757d;
+      font-size: 1rem;
+      color: var(--text-secondary);
       margin: 0;
+      line-height: 1.5;
     }
 
     .task-meta {
       display: flex;
       gap: 1rem;
-      font-size: 0.85rem;
-      color: #495057;
-      margin-top: 6px;
+      font-size: 0.9rem;
+      margin-top: 0.5rem;
       flex-wrap: wrap;
     }
 
     .badge {
-      padding: 0.3em 0.7em;
+      padding: 0.5em 1em;
       border-radius: 12px;
       font-weight: 600;
       color: white;
       user-select: none;
       text-transform: uppercase;
+      font-size: 0.8rem;
+      letter-spacing: 0.5px;
     }
 
     /* Статусы */
@@ -187,7 +244,6 @@
 
     .status-inprogress {
       background-color: var(--status-inprogress);
-      color: #2d3436;
     }
 
     .status-done {
@@ -197,21 +253,24 @@
     /* Приоритеты */
     .priority-low {
       background-color: var(--priority-low);
-      color: #2d3436;
     }
 
     .priority-normal {
       background-color: var(--priority-normal);
-      color: #2d3436;
     }
 
     .priority-high {
       background-color: var(--priority-high);
-      color: #2d3436;
     }
 
     .priority-critical {
       background-color: var(--priority-critical);
+    }
+
+    .deadline-badge {
+      background-color: #333;
+      color: var(--text-primary);
+      border: 1px solid #555;
     }
 
     .task-actions {
@@ -225,21 +284,24 @@
       background: none;
       border: none;
       cursor: pointer;
-      color: #adb5bd;
-      transition: all 0.2s ease;
-      font-size: 1.4rem;
-      padding: 0.2rem;
+      color: var(--text-secondary);
+      transition: all 0.3s ease;
+      font-size: 1.3rem;
+      padding: 0.5rem;
       display: flex;
       align-items: center;
+      border-radius: 8px;
     }
 
     .task-btn:hover {
       color: var(--primary-color);
-      transform: scale(1.15);
+      transform: scale(1.1);
+      background: rgba(0, 191, 89, 0.1);
     }
 
     .task-btn.delete:hover {
       color: #e74c3c;
+      background: rgba(231, 76, 60, 0.1);
     }
 
     /* Зачёркнутый стиль для выполненных */
@@ -248,23 +310,67 @@
       text-decoration: line-through;
       opacity: 0.6;
     }
+
+    .task-completed .task-item::before {
+      background: var(--status-done);
+      opacity: 1;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    @media (max-width: 768px) {
+      body {
+        padding: 1rem;
+      }
+
+      .header {
+        flex-direction: column;
+        gap: 1.5rem;
+        align-items: flex-start;
+      }
+
+      .header-actions {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .title {
+        font-size: 2rem;
+      }
+
+      .task-item {
+        padding: 1.5rem;
+        flex-direction: column;
+        gap: 1.5rem;
+      }
+
+      .task-actions {
+        margin-left: 0;
+        align-self: flex-end;
+      }
+    }
   </style>
 </head>
 <body>
 <div class="container">
-  <!-- Заголовок и кнопка добавления -->
+  <!-- Заголовок и кнопки -->
   <div class="header">
     <h1 class="title">
-      <i class="fas fa-tasks me-2"></i>Мои задачи
+      <i class="fas fa-tasks me-3"></i>Мои задачи
     </h1>
-    <a href="/home/createTask" class="btn-add">
-      <i class="fas fa-plus"></i> Новая задача
-    </a>
-    <form th:action="@{/logout}" method="post" style="margin: 0;">
-      <button type="submit" class="btn-add" style="background-color: var(--accent-color);">
-        <i class="fas fa-sign-out-alt"></i> Выйти
-      </button>
-    </form>
+    <div class="header-actions">
+      <a href="/home/createTask" class="btn-primary">
+        <i class="fas fa-plus"></i> Новая задача
+      </a>
+      <form th:action="@{/logout}" method="post" style="margin: 0;">
+        <button type="submit" class="btn-secondary">
+          <i class="fas fa-sign-out-alt"></i> Выйти
+        </button>
+      </form>
+    </div>
   </div>
 
   <!-- Список задач -->
@@ -277,7 +383,7 @@
             <p class="task-title" th:text="${task.title}"></p>
             <p class="task-description" th:text="${task.description}"></p>
             <div class="task-meta">
-              <span class="badge" th:text="${#temporals.format(task.deadline, 'dd.MM.yyyy HH:mm')}"></span>
+              <span class="badge deadline-badge" th:text="${#temporals.format(task.deadline, 'dd.MM.yyyy HH:mm')}"></span>
               <span class="badge"
                     th:text="${task.status.displayName}"
                     th:class="${'status-' + #strings.toLowerCase(task.status.name())}"
@@ -293,7 +399,6 @@
           <a th:href="@{/home/editTask/{id}(id=${task.id})}" class="task-btn edit" title="Редактировать">
             <i class="fas fa-edit"></i>
           </a>
-
           <button
                   class="task-btn delete"
                   title="Удалить"
@@ -301,7 +406,6 @@
           >
             <i class="fas fa-trash-alt"></i>
           </button>
-
         </div>
       </li>
     </ul>
@@ -312,9 +416,9 @@
     <div class="empty-icon">
       <i class="fas fa-clipboard-list"></i>
     </div>
-    <h3>Пока нет задач</h3>
+    <h3 style="color: var(--text-primary); margin-bottom: 1rem;">Пока нет задач</h3>
     <p class="empty-text">Начните добавлять задачи, чтобы организовать свою работу</p>
-    <a href="/home/createTask" class="btn-add">
+    <a href="/home/createTask" class="btn-primary">
       <i class="fas fa-plus"></i> Создать первую задачу
     </a>
   </div>
@@ -328,7 +432,7 @@
     items.forEach((item, index) => {
       setTimeout(() => {
         item.classList.add('visible');
-      }, index * 120);
+      }, index * 150);
     });
 
     const checkboxes = document.querySelectorAll('.task-checkbox');
@@ -346,23 +450,23 @@
 </script>
 <script>
   function deleteTask(id) {
-    fetch(`/home/${id}`, {
-      method: 'DELETE'
-    })
-            .then(response => {
-              if (response.ok) {
-                // Перезагружаем страницу после успешного удаления
-                window.location.reload();
-              } else {
+    if (confirm('Вы уверены, что хотите удалить эту задачу?')) {
+      fetch(`/home/${id}`, {
+        method: 'DELETE'
+      })
+              .then(response => {
+                if (response.ok) {
+                  window.location.reload();
+                } else {
+                  alert('Ошибка при удалении задачи');
+                }
+              })
+              .catch(error => {
+                console.error('Ошибка:', error);
                 alert('Ошибка при удалении задачи');
-              }
-            })
-            .catch(error => {
-              console.error('Ошибка:', error);
-              alert('Ошибка при удалении задачи');
-            });
+              });
+    }
   }
 </script>
-
 </body>
 </html>
